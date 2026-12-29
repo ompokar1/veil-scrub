@@ -515,25 +515,23 @@ export default function App() {
     segments.filter((s) => s.enabled).length + audioSegments.filter((a) => a.enabled).length;
 
   return (
-    <div className={`flex h-full min-h-0 flex-col ${video ? 'bg-[#0e0f11] text-[#eceef2]' : 'bg-[#b5b6b9] text-[#111214]'}`}>
-      {video && (
-        <Header
-          video={video}
-          canUndo={past.length > 0}
-          canRedo={future.length > 0}
-          isBusy={isScanning}
-          activeCount={activeMaskTotal}
-          onUndo={handleUndo}
-          onRedo={handleRedo}
-          onNewVideo={handleNewVideo}
-          onOpenExport={() => {
-            videoRef.current?.pause();
-            setIsPlaying(false);
-            stopBleep();
-            setExportOpen(true);
-          }}
-        />
-      )}
+    <div className="flex h-full min-h-0 flex-col bg-[#0e0f11] text-[#eceef2]">
+      <Header
+        video={video}
+        canUndo={past.length > 0}
+        canRedo={future.length > 0}
+        isBusy={isScanning}
+        activeCount={activeMaskTotal}
+        onUndo={handleUndo}
+        onRedo={handleRedo}
+        onNewVideo={handleNewVideo}
+        onOpenExport={() => {
+          videoRef.current?.pause();
+          setIsPlaying(false);
+          stopBleep();
+          setExportOpen(true);
+        }}
+      />
 
       {!video ? (
         <EmptyState
